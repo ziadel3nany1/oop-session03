@@ -1,9 +1,11 @@
-﻿namespace session03
+﻿namespace oop_session03
 {
     class Program
     {
-        static void Main()
-        {
+        
+
+         public static void Main()
+            {
             #region Theoretical Questions
 
             #region Question 1 (a)
@@ -38,6 +40,64 @@
             #endregion
 
             #endregion
+
+            #region Practical Question
+            Driver driver = new Driver(1,"Ziad" ,"01122233355");
+                
+            DeliveryCenter center = new DeliveryCenter(20);
+            string centerName = "Delivery Center";
+            center.Name = centerName;
+            center.Driver = driver;
+
+            StandardShipment standard = new StandardShipment("STD111", "Computer", 25, 50, "Giza", "Eldoky", 111);
+            center.AddShipment(standard);
+            ExpressShipment express = new ExpressShipment("STD222", "Laptop", 15, 20, 10, "Cairo", "Abbas", 222);
+            center.AddShipment(express);
+            InternationalShipment international = new InternationalShipment("STD333", "Phone", 5, 10, "USA",100, "New York", "Manhaten", 333);
+            center.AddShipment(international);
+            center.PrintShipments();
+
+            Shipment shipmentByIndex = center[1];
+            Shipment shipmentByCode = center["STD222"];
+
+            Console.WriteLine("\n===============================================");
+            Console.WriteLine(" Printing using DeliveryHelper ... \n");
+            DeliveryHelper.PrintShipmentDetails(standard);
+            Console.WriteLine("\n-----------------------------------------------");
+            DeliveryHelper.PrintShipmentDetails(express);
+            Console.WriteLine("\n-----------------------------------------------");
+            DeliveryHelper.PrintShipmentDetails(international);
+            Console.WriteLine("===============================================\n");
+            Console.WriteLine("Updating Weight... ");
+            Console.WriteLine($"Original Weight : {standard.Weight} KG");
+            standard.UpdateWeight(30);
+            Console.WriteLine($"Updated Weight : {standard.Weight} KG");
+            standard.UpdateWeight(35, 10);
+            Console.WriteLine($"Updated Weight After Packing : {standard.Weight} KG");
+
+            Shipment[] shipments = { standard, express, international };
+
+            Console.WriteLine("\n==========================================");
+            Console.WriteLine("Printing Using Shipment[]...\n");
+
+            foreach (Shipment shipment in shipments)
+            {
+                Console.WriteLine();
+                shipment.PrintShipmentDetails();
+                Console.WriteLine();
+            }
+            Console.WriteLine("==========================================");
+
+            CompletedShipment completed = new CompletedShipment("STD444", "Tablet", 10, 50, "Cairo", "Tahrir", 444);
+            PriorityInternationalShipment priority = new PriorityInternationalShipment("STD555", "Camera", 5, 20, "UK", 200, "London", "Baker", 555);
+
+            Console.WriteLine(priority.GenerateCustomsReport());
+
+
+
+            #endregion
         }
+        
     }
 }
+
