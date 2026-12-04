@@ -14,6 +14,12 @@
             //It is resolved at runtime.
             #endregion
 
+            #region Question 1 (b)
+            //b.What is the difference between Static Binding and Dynamic Binding?
+            //Static binding is a process of linking a method call to the method definition at compile time.
+            //Dynamic binding is a process of linking a method call to the method definition at runtime.
+            #endregion
+
             #endregion
         }
     }
