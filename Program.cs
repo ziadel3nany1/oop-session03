@@ -32,6 +32,11 @@
             //while a sealed method is a method that cannot be overridden in a derived class.
             #endregion
 
+            #region Question 2 (c)
+            //c.Can a sealed method be overridden? Why?
+            //No, a sealed method cannot be overridden because it is marked as final and cannot be changed in any derived class.
+            #endregion
+
             #endregion
         }
     }
