@@ -20,6 +20,12 @@
             //Dynamic binding is a process of linking a method call to the method definition at runtime.
             #endregion
 
+            #region Question 2 (a)
+            //a.What is the purpose of the sealed keyword when applied to a class?
+            //The sealed keyword is used to prevent a class from being inherited.
+            //When a class is marked as sealed, it cannot be used as a base class for any other class.
+            #endregion
+
             #endregion
         }
     }
