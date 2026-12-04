@@ -26,6 +26,12 @@
             //When a class is marked as sealed, it cannot be used as a base class for any other class.
             #endregion
 
+            #region Question 2 (b)
+            //b.What is the difference between a sealed class and a sealed method?
+            //A sealed class is a class that cannot be inherited
+            //while a sealed method is a method that cannot be overridden in a derived class.
+            #endregion
+
             #endregion
         }
     }
